@@ -18,8 +18,17 @@ export function KnowledgeSection({ t, language, onAskAiWithPrompt }: KnowledgeSe
 
   useEffect(() => {
     let cancelled = false;
+    const hubInfo = WEATHER_HUBS.find((h) => h.key === selectedHub) ?? WEATHER_HUBS[0];
+    const [hubCity, hubState] = hubInfo.label.split(",").map((s) => s.trim());
+
     fetch(`/api/weather?hub=${encodeURIComponent(selectedHub)}`)
-      .then((res) => res.json())
+      .then((res) => {
+        const isJson = res.headers.get("content-type")?.includes("application/json");
+        if (!res.ok || !isJson) {
+          throw new Error("Weather backend unavailable");
+        }
+        return res.json() as Promise<WeatherData>;
+      })
       .then((data: WeatherData) => {
         if (!cancelled) setWeather(data);
       })
@@ -27,8 +36,8 @@ export function KnowledgeSection({ t, language, onAskAiWithPrompt }: KnowledgeSe
         if (!cancelled) {
           setWeather({
             source: "sample",
-            hub: "Lucknow",
-            state: "Uttar Pradesh",
+            hub: hubCity || "Lucknow",
+            state: hubState || "UP",
             temperatureC: 27,
             humidityPercent: 56,
             windKmh: 10,

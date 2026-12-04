@@ -52,36 +52,44 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState<LanguageCode>(() =>
-    readStorage<LanguageCode>(STORAGE_KEYS.language, "en")
-  );
+  const [language, setLanguage] = useState<LanguageCode>(() => {
+    const saved = readStorage<LanguageCode>(STORAGE_KEYS.language, "en");
+    return saved in TRANSLATIONS ? saved : "en";
+  });
   const [activeSection, setActiveSection] = useState<SectionId>("home");
-  const [cart, setCart] = useState<CartItem[]>(() =>
-    readStorage<CartItem[]>(STORAGE_KEYS.cart, [])
-  );
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    const saved = readStorage<CartItem[]>(STORAGE_KEYS.cart, []);
+    return Array.isArray(saved) ? saved : [];
+  });
   const [cartOpen, setCartOpen] = useState(false);
 
-  const [profile, setProfile] = useState<FarmerProfile>(() =>
-    readStorage<FarmerProfile>(STORAGE_KEYS.profile, DEFAULT_PROFILE)
-  );
-  const [savedRecs, setSavedRecs] = useState<SavedRecommendation[]>(() =>
-    readStorage<SavedRecommendation[]>(STORAGE_KEYS.savedRecs, [])
-  );
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() =>
-    readStorage<ChatMessage[]>(STORAGE_KEYS.chat, [])
-  );
-  const [orders, setOrders] = useState<DemoOrder[]>(() =>
-    readStorage<DemoOrder[]>(STORAGE_KEYS.orders, [])
-  );
-  const [callbacks, setCallbacks] = useState<ExpertCallbackRequest[]>(() =>
-    readStorage<ExpertCallbackRequest[]>(STORAGE_KEYS.callbacks, [])
-  );
+  const [profile, setProfile] = useState<FarmerProfile>(() => {
+    const saved = readStorage<FarmerProfile>(STORAGE_KEYS.profile, DEFAULT_PROFILE);
+    return saved && Array.isArray(saved.selectedCrops) ? saved : DEFAULT_PROFILE;
+  });
+  const [savedRecs, setSavedRecs] = useState<SavedRecommendation[]>(() => {
+    const saved = readStorage<SavedRecommendation[]>(STORAGE_KEYS.savedRecs, []);
+    return Array.isArray(saved) ? saved : [];
+  });
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() => {
+    const saved = readStorage<ChatMessage[]>(STORAGE_KEYS.chat, []);
+    return Array.isArray(saved) ? saved : [];
+  });
+  const [orders, setOrders] = useState<DemoOrder[]>(() => {
+    const saved = readStorage<DemoOrder[]>(STORAGE_KEYS.orders, []);
+    return Array.isArray(saved) ? saved : [];
+  });
+  const [callbacks, setCallbacks] = useState<ExpertCallbackRequest[]>(() => {
+    const saved = readStorage<ExpertCallbackRequest[]>(STORAGE_KEYS.callbacks, []);
+    return Array.isArray(saved) ? saved : [];
+  });
 
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [externalAiPrompt, setExternalAiPrompt] = useState<string | null>(null);
 
-  const t = TRANSLATIONS[language];
-  const dir = LANGUAGE_OPTIONS.find((l) => l.code === language)?.dir ?? "ltr";
+  const safeLanguage: LanguageCode = language in TRANSLATIONS ? language : "en";
+  const t = TRANSLATIONS[safeLanguage];
+  const dir = LANGUAGE_OPTIONS.find((l) => l.code === safeLanguage)?.dir ?? "ltr";
 
   useEffect(() => {
     document.documentElement.lang = language;

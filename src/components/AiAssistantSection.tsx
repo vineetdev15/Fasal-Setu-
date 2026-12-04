@@ -129,6 +129,13 @@ export function AiAssistantSection({
         }),
       });
 
+      const isJson = res.headers.get("content-type")?.includes("application/json");
+      if (!isJson) {
+        throw new Error(
+          "AI backend API is unavailable on static hosting. Run the Fasal Setu Node server with GEMINI_API_KEY configured."
+        );
+      }
+
       const data = (await res.json()) as { reply?: string; error?: string };
       if (!res.ok || !data.reply) {
         throw new Error(data.error || "Unable to get a response from Gemini AI.");

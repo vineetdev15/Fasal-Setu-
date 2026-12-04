@@ -1,3 +1,9 @@
+import heroImg from "../assets/images/hero_smart_farming_1796402375549.jpg";
+import sampleLeafImg from "../assets/images/crop_disease_sample_1796402375079.jpg";
+import seedsImg from "../assets/images/product_seeds_pack_1796402376723.jpg";
+import fertilizerImg from "../assets/images/product_organic_fertilizer_1796402376168.jpg";
+import toolsImg from "../assets/images/product_farming_tools_1796402376656.jpg";
+import expertImg from "../assets/images/expert_agronomist_1796402376743.jpg";
 import type {
   ExpertProfile,
   KnowledgeArticle,
@@ -20,12 +26,12 @@ export const SUPPORTED_CROPS: Array<{
 ];
 
 export const GENERATED_IMAGES = {
-  hero: "/src/assets/images/hero_smart_farming_1796402375549.jpg",
-  sampleLeaf: "/src/assets/images/crop_disease_sample_1796402375079.jpg",
-  seeds: "/src/assets/images/product_seeds_pack_1796402376723.jpg",
-  fertilizer: "/src/assets/images/product_organic_fertilizer_1796402376168.jpg",
-  tools: "/src/assets/images/product_farming_tools_1796402376656.jpg",
-  expert: "/src/assets/images/expert_agronomist_1796402376743.jpg",
+  hero: heroImg,
+  sampleLeaf: sampleLeafImg,
+  seeds: seedsImg,
+  fertilizer: fertilizerImg,
+  tools: toolsImg,
+  expert: expertImg,
 };
 
 export const DEMO_PRODUCTS: Product[] = [
