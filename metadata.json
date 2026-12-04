@@ -1,0 +1,6 @@
+{
+  "name": "Fasal Setu — Smart Farming Platform",
+  "description": "AI-powered agricultural platform connecting Indian farmers with multilingual Gemini crop guidance, leaf disease screening, crop experts, farming knowledge, and an agri-inputs marketplace.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
